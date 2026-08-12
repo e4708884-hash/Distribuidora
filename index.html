@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Distribuidora Prime</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #222;
+            background: #f5f6f7;
+            line-height: 1.6;
+        }
+
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: auto;
+            padding: 1rem 2rem;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #1456a0;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f5a623;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #1456a0;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            margin-top: 70px;
+            min-height: 75vh;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url('distribuidora.jpg');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 0.9rem 2rem;
+
+            background: #f5a623;
+            color: #fff;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+
+        /* SEÇÕES */
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 3rem;
+            color: #1456a0;
+        }
+
+
+        /* SOBRE */
+
+        .sobre {
+            background: white;
+        }
+
+        .sobre-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .sobre-content p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+
+        /* PRODUTOS */
+
+        .produtos {
+            background: #f5f6f7;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 1.5rem;
+        }
+
+        .produto {
+            background: white;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .produto:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .produto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .produto-info {
+            padding: 1.3rem;
+        }
+
+        .produto-info h3 {
+            color: #1456a0;
+            margin-bottom: 0.5rem;
+        }
+
+        .produto-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .aviso {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+        }
+
+
+        /* VANTAGENS */
+
+        .vantagens {
+            background: #1456a0;
+            color: white;
+        }
+
+        .vantagens .section-title {
+            color: white;
+        }
+
+        .vantagens-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 2rem;
+
+            text-align: center;
+        }
+
+        .vantagem {
+            padding: 1.5rem;
+        }
+
+        .vantagem .icone {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vantagem h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .vantagem p {
+            color: #e3eaf2;
+        }
+
+
+        /* CONTATO */
+
+        .contato {
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .contato-texto {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contato-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contato-item strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #1456a0;
+            margin-bottom: 0.3rem;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #101820;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+
+        /* RESPONSIVO */
+
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 4rem 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contato-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                Distribuidora <span>Prime</span>
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="#inicio">Início</a>
+                </li>
+
+                <li>
+                    <a href="#sobre">Sobre nós</a>
+                </li>
+
+                <li>
+                    <a href="#produtos">Produtos</a>
+                </li>
+
+                <li>
+                    <a href="#contato">Contato</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <h1>
+                Tudo para o seu negócio
+            </h1>
+
+            <p>
+                Qualidade, variedade e praticidade para abastecer
+                o seu estabelecimento.
+            </p>
+
+            <a href="#produtos" class="btn">
+                Conheça nossos produtos
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SOBRE -->
+
+    <section class="sobre" id="sobre">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Sobre nós
+            </h2>
+
+            <div class="sobre-content">
+
+                <p>
+                    A Distribuidora Prime trabalha para oferecer
+                    produtos de qualidade e variedade para
+                    estabelecimentos da região.
+                </p>
+
+                <p>
+                    Nosso objetivo é facilitar o abastecimento
+                    do seu negócio, oferecendo atendimento
+                    próximo, praticidade e produtos selecionados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PRODUTOS -->
+
+    <section class="produtos" id="produtos">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Produtos em destaque
+            </h2>
+
+
+            <div class="produtos-grid">
+
+
+                <!-- REFRIGERANTES -->
+
+                <div class="produto">
+
+                    <img
+                        src="refrigerantes.jpg"
+                        alt="Refrigerantes"
+                    >
+
+                    <div class="produto-info">
+
+                        <h3>
+                            Refrigerantes
+                        </h3>
+
+                        <p>
+                            Diversas marcas, sabores e tamanhos
+                            para atender o seu estabelecimento.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ÁGUA -->
+
+                <div class="produto">
+
+                    <img
+                        src="agua.jpg"
+                        alt="Água mineral"
+                    >
+
+                    <div class="produto-info">
+
+                        <h3>
+                            Água mineral
+                        </h3>
+
+                        <p>
+                            Garrafas e fardos para diferentes
+                            necessidades.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUCOS -->
+
+                <div class="produto">
+
+                    <img
+                        src="sucos.jpg"
+                        alt="Sucos"
+                    >
+
+                    <div class="produto-info">
+
+                        <h3>
+                            Sucos
+                        </h3>
+
+                        <p>
+                            Opções variadas de sabores para
+                            complementar seu estoque.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BEBIDAS -->
+
+                <div class="produto">
+
+                    <img
+                        src="bebidas.jpg"
+                        alt="Bebidas"
+                    >
+
+                    <div class="produto-info">
+
+                        <h3>
+                            Bebidas
+                        </h3>
+
+                        <p>
+                            Variedade de bebidas para diferentes
+                            tipos de estabelecimentos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DOCES -->
+
+                <div class="produto">
+
+                    <img
+                        src="doces.jpg"
+                        alt="Doces e chocolates"
+                    >
+
+                    <div class="produto-info">
+
+                        <h3>
+                            Doces e chocolates
+                        </h3>
+
+                        <p>
+                            Chocolates, balas, biscoitos e outras
+                            opções para seu comércio.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <p class="aviso">
+                Consulte nossa disponibilidade e preços
+                diretamente pelo WhatsApp.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- VANTAGENS -->
+
+    <section class="vantagens">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Por que escolher a Prime?
+            </h2>
+
+
+            <div class="vantagens-grid">
+
+
+                <div class="vantagem">
+
+                    <div class="icone">
+                        🚚
+                    </div>
+
+                    <h3>
+                        Entrega
+                    </h3>
+
+                    <p>
+                        Entregamos seus pedidos com
+                        praticidade e agilidade.
+                    </p>
+
+                </div>
+
+
+
+                <div class="vantagem">
+
+                    <div class="icone">
+                        📦
+                    </div>
+
+                    <h3>
+                        Variedade
+                    </h3>
+
+                    <p>
+                        Diversos produtos para ajudar
+                        a manter seu estoque abastecido.
+                    </p>
+
+                </div>
+
+
+
+                <div class="vantagem">
+
+                    <div class="icone">
+                        ⭐
+                    </div>
+
+                    <h3>
+                        Qualidade
+                    </h3>
+
+                    <p>
+                        Produtos selecionados para
+                        oferecer mais qualidade ao seu negócio.
+                    </p>
+
+                </div>
+
+
+
+                <div class="vantagem">
+
+                    <div class="icone">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Atendimento
+                    </h3>
+
+                    <p>
+                        Atendimento próximo e personalizado
+                        para nossos clientes.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTATO -->
+
+    <section class="contato" id="contato">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Entre em contato
+            </h2>
+
+            <p class="contato-texto">
+                Precisa abastecer seu estabelecimento?
+                Fale conosco e solicite um orçamento.
+            </p>
+
+
+            <div class="contato-info">
+
+
+                <div class="contato-item">
+
+                    <strong>
+                        📱 WhatsApp
+                    </strong>
+
+                    (11) 99999-9999
+
+                </div>
+
+
+
+                <div class="contato-item">
+
+                    <strong>
+                        📍 Endereço
+                    </strong>
+
+                    Av. Central, 500
+
+                </div>
+
+
+
+                <div class="contato-item">
+
+                    <strong>
+                        🕐 Horário
+                    </strong>
+
+                    Seg-Sáb: 08h às 18h
+
+                </div>
+
+
+            </div>
+
+
+            <a
+                href="https://wa.me/5511999999999"
+                class="btn"
+                target="_blank"
+            >
+                Solicitar orçamento
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026
+            <strong>Distribuidora Prime</strong>.
+            Site demonstrativo.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
